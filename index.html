@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RoutineZero — AI Automation Agency: Do Less, Deliver More</title>
+<style>
+  :root{
+    --bg:#0b1020; --panel:#121a30; --panel2:#0f1628; --line:#243049;
+    --txt:#e8edf7; --muted:#9fb0cc; --brand:#5b8cff; --brand2:#7c5cff;
+    --good:#36d399; --warn:#ffb454;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background:var(--bg);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;letter-spacing:-.5px;font-size:18px}
+  .logo span{color:var(--brand)}
+  .nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-size:14px}
+  .nav a:hover{color:var(--txt)}
+  .btn{display:inline-block;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;
+    text-decoration:none;font-weight:700;padding:13px 24px;border-radius:10px;font-size:15px;
+    box-shadow:0 8px 24px rgba(91,140,255,.35);transition:transform .15s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line);box-shadow:none}
+  .hero{padding:96px 0 72px;text-align:center;background:radial-gradient(1200px 500px at 50% -10%,rgba(91,140,255,.18),transparent)}
+  .hero h1{font-size:46px;line-height:1.2;letter-spacing:-1px;margin-bottom:20px}
+  .hero h1 b{background:linear-gradient(135deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:19px;max-width:680px;margin:0 auto 32px}
+  .hero .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .stats{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:48px}
+  .stat{min-width:150px}
+  .stat .n{font-size:30px;font-weight:800;color:#fff}
+  .stat .l{color:var(--muted);font-size:13px;margin-top:4px}
+  section{padding:72px 0}
+  .sec-title{font-size:32px;font-weight:800;letter-spacing:-.5px;text-align:center;margin-bottom:12px}
+  .sec-sub{color:var(--muted);text-align:center;max-width:640px;margin:0 auto 44px;font-size:16px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .card h3{font-size:18px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:14px}
+  .ico{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,rgba(91,140,255,.2),rgba(124,92,255,.2));
+    display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px}
+  .prob .card{background:var(--panel2)}
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  .tier{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column}
+  .tier.featured{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand),0 20px 50px rgba(91,140,255,.15);transform:translateY(-6px)}
+  .tier .name{font-size:15px;font-weight:700;color:var(--brand);letter-spacing:.5px}
+  .tier .who{color:var(--muted);font-size:13px;margin:6px 0 18px;min-height:38px}
+  .price{font-size:30px;font-weight:800}
+  .price small{font-size:14px;color:var(--muted);font-weight:500;display:block;margin-top:2px}
+  .price .mo{color:var(--good);font-size:15px;font-weight:700}
+  .feats{list-style:none;margin:20px 0 24px;flex:1}
+  .feats li{padding:8px 0;border-top:1px solid var(--line);font-size:14px;color:#cdd8ee}
+  .feats li:first-child{border-top:none}
+  .tier .btn{width:100%;text-align:center}
+  .process{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .step{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .step .num{font-size:13px;color:var(--brand);font-weight:800}
+  .step h4{font-size:16px;margin:6px 0 6px}
+  .step p{color:var(--muted);font-size:13px}
+  .cta{text-align:center;background:radial-gradient(800px 300px at 50% 0,rgba(124,92,255,.18),transparent);padding:84px 0}
+  .cta h2{font-size:34px;margin-bottom:14px;letter-spacing:-.5px}
+  .cta p{color:var(--muted);margin-bottom:28px;font-size:17px}
+  .faq{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .faq .q{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .faq .q b{color:var(--txt);display:block;margin-bottom:6px}
+  .faq .q span{color:var(--muted);font-size:14px}
+  footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:13px;text-align:center}
+  footer a{color:var(--brand);text-decoration:none}
+  @media(max-width:820px){
+    .grid,.pricing,.process,.faq{grid-template-columns:1fr}
+    .hero h1{font-size:34px}
+    .tier.featured{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">RoutineZero <span>· 루틴제로</span></div>
+    <nav>
+      <a href="#problem">Problem</a>
+      <a href="#benefit">Benefits</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#process">How it works</a>
+      <a class="btn" href="#cta">Get Free Audit</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <h1>You already have plenty of AI tools.<br><b>But has any of it actually automated your work?</b></h1>
+    <p>We don't sell tools. We own your workflow end-to-end — diagnose, build, and operate it — and deliver a <b>"running automated result."</b> You just receive the outcome.</p>
+    <div class="cta-row">
+      <a class="btn" href="#cta">Get a Free Workflow Audit</a>
+      <a class="btn ghost" href="#pricing">See Pricing</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">60%</div><div class="l">of SMB leaders have "no plan to deploy AI"<br>(MS Work Trend Index 2024)</div></div>
+      <div class="stat"><div class="n">50–70%</div><div class="l">of work can be automated<br>(IPA market research)</div></div>
+      <div class="stat"><div class="n">20–35%</div><div class="l">annual opex reduction<br>(IPA market research)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem" class="prob">
+  <div class="wrap">
+    <div class="sec-title">Why does most automation stall?</div>
+    <div class="sec-sub">You bought the tools, but "what to automate and how to run it" stays unclear. Meanwhile the expensive subscriptions keep draining out.</div>
+    <div class="grid">
+      <div class="card"><div class="ico">🧭</div><h3>No Vision</h3><p>6 out of 10 leaders have no AI adoption plan at all. Not knowing where to start, they never get the first button fastened.</p></div>
+      <div class="card"><div class="ico">🔧</div><h3>Build Effort</h3><p>Workflows are non-standard and documentation is thin. You buy the tools but burn time wiring them together yourself.</p></div>
+      <div class="card"><div class="ico">📉</div><h3>Neglected Ops</h3><p>Build once and done. With no one to handle errors, changes, and prompt decay, automation dies fast.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFIT -->
+<section id="benefit">
+  <div class="wrap">
+    <div class="sec-title">What changes when we run it</div>
+    <div class="sec-sub">This isn't "self-serve tooling" — it's "outsourced outcomes." We own everything from build to operation, in one place.</div>
+    <div class="grid">
+      <div class="card"><div class="ico">⚡</div><h3>1-Week Audit → Start Now</h3><p>We audit your work and build one process first. No grand masterplan — you get the first win fast.</p></div>
+      <div class="card"><div class="ico">🔁</div><h3>Build + Operate Package</h3><p>Start with one-time setup, then a monthly subscription covering monitoring, maintenance, prompt tuning, and monthly reports.</p></div>
+      <div class="card"><div class="ico">📊</div><h3>Visible ROI</h3><p>Monthly reports show hours saved and tickets processed. "Automation is paying off" becomes a number you can see.</p></div>
+      <div class="card"><div class="ico">🧩</div><h3>Reused Standard Templates</h3><p>Validated n8n/Make templates are reused 60%+ to cut build effort and cost.</p></div>
+      <div class="card"><div class="ico">🛡️</div><h3>Less Platform Lock-in</h3><p>We lean on open-source n8n to spread the risk of any single vendor's price or policy shifts.</p></div>
+      <div class="card"><div class="ico">🤝</div><h3>Expansion, Not Churn</h3><p>Once stable, adjacent workflows get automated naturally. Expansion comes before attrition.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-title">Pricing (One-time Setup + Monthly Ops)</div>
+    <div class="sec-sub">Lower the entry barrier with a one-time setup, and build predictable recurring revenue with a monthly ops fee.<br><span style="font-size:13px">*Prices are design estimates in USD; final quote is confirmed after your audit.</span></div>
+    <div class="pricing">
+      <div class="tier">
+        <div class="name">STARTER · LITE</div>
+        <div class="who">Solo founders & small offices (1–10)</div>
+        <div class="price">$2,200<small>Setup (one-time)</small></div>
+        <div class="price" style="margin-top:10px"><span class="mo">$250 /mo</span><small>Operations (subscription)</small></div>
+        <ul class="feats">
+          <li>1 process built</li>
+          <li>6 hours of monthly care</li>
+          <li>Monthly report included</li>
+          <li>Standard templates applied</li>
+        </ul>
+        <a class="btn ghost" href="#cta">Book a Call</a>
+      </div>
+
+      <div class="tier featured">
+        <div class="name">GROWTH · STANDARD</div>
+        <div class="who">Professional services, e-commerce, clinics (10–30)</div>
+        <div class="price">$3,650<small>Setup (one-time)</small></div>
+        <div class="price" style="margin-top:10px"><span class="mo">$650 /mo</span><small>Operations (subscription)</small></div>
+        <ul class="feats">
+          <li>2–3 processes built</li>
+          <li>14 hours of monthly care</li>
+          <li>Monthly report + health check</li>
+          <li>Prompt optimization</li>
+          <li>Priority upsell to expand scope</li>
+        </ul>
+        <a class="btn" href="#cta">Get Free Audit</a>
+      </div>
+
+      <div class="tier">
+        <div class="name">SCALE · SCALE</div>
+        <div class="who">Small SaaS & light-manufacturing firms (30–100)</div>
+        <div class="price">$5,800<small>Setup (one-time)</small></div>
+        <div class="price" style="margin-top:10px"><span class="mo">$1,300 /mo</span><small>Operations (subscription)</small></div>
+        <ul class="feats">
+          <li>End-to-end pipeline built</li>
+          <li>28 hours of monthly care</li>
+          <li>Dedicated ops + SLA</li>
+          <li>Performance-based option review</li>
+        </ul>
+        <a class="btn ghost" href="#cta">Book a Call</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-title">How does it work?</div>
+    <div class="sec-sub">Start with a pilot, convert to paid, reach stable operations — a 3-month roadmap.</div>
+    <div class="process">
+      <div class="step"><div class="num">M1 · Wk 1–4</div><h4>Build References</h4><p>30-day audit + 1-process pilot (free/low-cost) to secure 2 success cases</p></div>
+      <div class="step"><div class="num">M2 · Wk 5–8</div><h4>Productize & Sell</h4><p>Turn pilot into templates → convert to Standard paid plan, 5–8 contracts/month</p></div>
+      <div class="step"><div class="num">M3 · Wk 9–12</div><h4>Stable Ops</h4><p>Standardize care process, 10–15 accounts cumulative · MRR $7K–$11K</p></div>
+      <div class="step"><div class="num">Beyond</div><h4>Expand</h4><p>Expand workflow scope (upsell) to lock in; keep churn under 10%</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <div class="sec-title">Frequently Asked Questions</div>
+    <div class="faq">
+      <div class="q"><b>Are tool subscriptions separate?</b><span>Core platform costs (n8n hosting, LLM APIs, etc.) are pass-through and itemized in your ops fee — fully predictable.</span></div>
+      <div class="q"><b>I don't know what to automate</b><span>That's exactly why "audit" is step one. A 1-week diagnosis sets your priorities.</span></div>
+      <div class="q"><b>Is there a contract term?</b><span>Setup is one-time; ops is a flat monthly fee. Stay as long as the monthly report proves the value.</span></div>
+      <div class="q"><b>How is data secured?</b><span>Domestic hosting, with on-prem option available on request. Details agreed during the audit.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" class="cta">
+  <div class="wrap">
+    <h2>Get Your Free Workflow Audit Today</h2>
+    <p>We'll find the single process in your business that can be automated fastest. Cost is confirmed only after the audit.</p>
+    <div class="cta-row" style="justify-content:center">
+      <a class="btn" href="mailto:contact@[domain]?subject=Free%20AI%20Automation%20Audit%20Request">📩 Email to Request Audit</a>
+      <a class="btn ghost" href="tel:+820****0000">☎ Call for Consultation</a>
+    </div>
+    <p style="margin-top:22px;font-size:13px;color:var(--muted)">Or reach us on KakaoTalk channel @[channelID] · Mon–Fri 10:00–18:00 (KST)</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    RoutineZero (루틴제로) · SMB AI Automation Agency &nbsp;|&nbsp; All prices and figures on this page are design estimates, finalized at the owner's discretion.<br>
+    Sources: MS Work Trend Index 2024, IPA market research, RPA market outlook (Precedence/Mordor)
+  </div>
+</footer>
+
+</body>
+</html>
